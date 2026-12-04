@@ -176,6 +176,9 @@ test:
 	$(MAKE) test-serialvolume-etcd
 	$(MAKE) test-etcd
 
+unit-test:
+	@bash -c 'eval "$$(cd ../.. && tools/get-project-ci-params.sh gocsi)"; GITHUB_OUTPUT=/dev/null ../../.github/actions/go-code-tester/entrypoint.sh "$$CODE_COVERAGE_TARGET" "." "$$SKIP_LIST" "true" "$$SKIP_TEST" "$$RUN_TEST" "$$EXCLUDE_DIRECTORIES"'
+
 .PHONY: test \
 	    test-utils \
 	    test-idempotent \
